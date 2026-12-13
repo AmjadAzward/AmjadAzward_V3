@@ -9,7 +9,6 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import tabIcon from "../../img/tab-circle.svg?url";
 import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/app-error-reporting";
 import { AppShell } from "../components/portfolio-ui";
@@ -34,7 +33,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   useEffect(() => {
     reportAppError(error, { boundary: "tanstack_root_error_component" });
@@ -88,7 +87,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: tabIcon, type: "image/svg+xml" },
+      {
+        rel: "icon",
+        href: `${import.meta.env.BASE_URL}favicon.svg`,
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
